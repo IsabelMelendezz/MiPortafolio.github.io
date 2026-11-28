@@ -59,14 +59,39 @@ ul{list-style:none}
 .ready .hero-photo{clip-path:inset(0)}
 .ready .pop{opacity:1;transform:none}
 .ready .l-top{transition-delay:1.2s}.ready .l-left{transition-delay:1.4s}.ready .l-right{transition-delay:1.6s}.ready .l-bl,.ready .l-br{transition-delay:1.8s}
+.hero-tech{display:none}
 @media(max-width:700px){
-  .hero-title{top:128px;font-size:clamp(3.6rem,23vw,8rem)}
-  .l-top{top:66px;left:var(--pad);right:var(--pad);text-align:left}
-  .l-left,.l-right{top:calc(128px + 44vw);bottom:auto;max-width:48%}
-  .hero-photo{width:96vw}
+  /* celular: mismo diseño que en computadora. El nombre ocupa todo el ancho sin desbordarse y la foto lo tapa un poco por abajo */
+  .hero{--fs:calc((100vw - 2*var(--pad))/4.7);display:grid;grid-template-columns:1fr 1fr;grid-template-areas:"top top" ". ." "left right" "title title" "photo photo" "bl br";grid-template-rows:auto 1fr auto auto auto auto;min-height:100svh;padding:64px var(--pad) 0}
+  .hero .lbl,.hero-title,.hero-photo{position:relative;inset:auto;transform:none}
+  .l-top{grid-area:top;padding:12px 0 0;text-align:center}
+  .l-left{grid-area:left;padding-bottom:10px}
+  .l-right{grid-area:right;text-align:right;padding-bottom:10px}
+  .hero-title{grid-area:title;z-index:1;text-align:center;min-width:0;font-size:var(--fs);margin:0}
+  /* la foto sube sobre la mitad inferior de "Meléndez" */
+  .hero-photo{grid-area:photo;z-index:2;width:auto;margin:calc(-0.55*var(--fs)) calc(-1*var(--pad)) 0;display:flex;justify-content:center;overflow:hidden}
+  .hero-photo img{flex:none;width:min(118vw,92svh);max-width:none;height:auto}
+  .hero-tech{display:none}
+  .l-bl,.l-br{padding:12px 0;background:var(--w);z-index:3}
+  .l-bl{grid-area:bl}
+  .l-br{grid-area:br;text-align:right}
+
+
+  .hero::before{content:"";position:absolute;inset:0 0 auto 0;height:64%;z-index:0;pointer-events:none;background:url("img/laptop.png") center/cover no-repeat;filter:grayscale(1);opacity:.28;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 45%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 45%,transparent 100%)}
+  /* tres (+) */
+  .hero::after{--c:linear-gradient(var(--k),var(--k));--s:22px;content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-repeat:no-repeat;
+    background-image:var(--c),var(--c),var(--c),var(--c),var(--c),var(--c);
+    background-size:var(--s) 1px,1px var(--s),var(--s) 1px,1px var(--s),var(--s) 1px,1px var(--s);
+    background-position:
+      left var(--pad) top 24%,
+      left calc(var(--pad) + 11px) top calc(24% - 11px),
+      right var(--pad) top 37%,
+      right calc(var(--pad) + 11px) top calc(37% - 11px),
+      right var(--pad) top 80%,
+      right calc(var(--pad) + 11px) top calc(80% - 11px)}
 }
 
-/* ---------- BANDA NEGRA con info ---------- */
+/* ---------- BANDA con info ---------- */
 .info{background:var(--k);color:var(--w);padding:clamp(48px,8vw,110px) var(--pad)}
 .info-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(24px,4vw,64px)}
 .tag{display:block;margin-bottom:14px;color:var(--w);font-weight:700}
@@ -135,6 +160,7 @@ ul{list-style:none}
 .carousel{overflow:hidden;padding:20px 0}
 .carousel .track{animation-duration:45s;gap:14px;padding-left:14px}
 .chip{flex:0 0 190px;height:240px;border:1px solid var(--g3);padding:14px;display:flex;flex-direction:column;justify-content:space-between;transition:border-color .3s,transform .4s var(--ease)}
+.chip:hover{border-color:var(--w);transform:translateY(-6px)}
 .ico{display:grid;place-items:center;width:96px;height:96px;margin:auto 0}
 .ico img{width:100%;height:100%;object-fit:contain}
 .chip small{color:var(--g2)}

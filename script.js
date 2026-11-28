@@ -14,6 +14,9 @@ const tech = [
 const html = tech.map(([n, ic, p]) => `<div class="chip"><span>${n}</span><i class="ico"><img src="img/tech/${ic}.svg" alt="${n}" loading="lazy"></i><small>${p}</small></div>`).join('');
 const track = $('#techCarousel .track');
 track.innerHTML = html + html;
+// franja de tecnologías en el inicio (solo se muestra en celular)
+const icons = tech.map(([n, ic]) => `<img src="img/tech/${ic}.svg" alt="">`).join('');
+$('.hero-tech .track').innerHTML = icons + icons;
 // el marquee de texto también se duplica
 $$('.marquee .track').forEach(t => t.innerHTML += t.innerHTML + t.innerHTML + t.innerHTML);
 
