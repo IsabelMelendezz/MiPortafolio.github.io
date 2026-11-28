@@ -1,234 +1,148 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta property="og:title" content="Mi Portafolio Web">
-    <meta property="og:description" content="Conoce mis proyectos">
-    <meta property="og:image" content="img/LogoIsa">
-    <title>Bienvenido | Isabel Meléndez </title>
-    <!-- importo mis librerias para mi fuente -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link rel="LogoIsa Icon" href="img/LogoIsa.png" type="image/png">
-    <link rel="stylesheet" href="style.css">
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:title" content="Mi Portafolio Web">
+<meta property="og:description" content="Conoce mis proyectos">
+<meta property="og:image" content="img/LogoIsa.png">
+<title>Bienvenido | Isabel Meléndez</title>
+<!-- fuentes: grotesca para títulos y mono para etiquetas -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="img/LogoIsa.png" type="image/png">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header class="navbar" id="navbar">
-  <nav class="barra-nav">
-    <a href="#inicio" class="nav-logo">
-      <span class="circulo-dec"></span>
-      <span class="texto-complementario">Portafolio de<br>Isabel Meléndez</span>
-    </a>
-
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#inicio" class="nav-link active" data-nav>Inicio</a></li>
-      <li><a href="#proyectos" class="nav-link" data-nav>Proyectos</a></li>
-      <li><a href="#tecnologias" class="nav-link" data-nav>Tecnologias</a></li>
-      <li><a href="#certificaciones" class="nav-link" data-nav>Certificaciones</a></li>
-      <li><a href="#contacto" class="nav-link" data-nav>Contacto</a></li>
-      <li><a href="#sobre-mi" class="nav-link" data-nav>Sobre mí</a></li>
-    </ul>
-
-    <div class="nav-acciones">
-      <a href="recursos/CV2026_ISABEL MELENDEZ_OF.pdf" class="btn-curriculum" download>
-        Resume ➔
-      </a>
-      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
+<header class="nav" id="navbar">
+  <a href="#inicio" class="nav-logo">Isabel Meléndez //</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#inicio" class="nav-link active">Inicio</a></li>
+    <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
+    <li><a href="#tecnologias" class="nav-link">Tecnologías</a></li>
+    <li><a href="#certificaciones" class="nav-link">Certificaciones</a></li>
+    <li><a href="#contacto" class="nav-link">Contacto</a></li>
+    <li><a href="#sobre-mi" class="nav-link">Sobre mí</a></li>
+    <li><a href="recursos/CV2026_ISABEL MELENDEZ_OF.pdf" class="nav-cv" download>Resume ➔</a></li>
+  </ul>
+  <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
 </header>
 
-    <main>
-      <section id="inicio" class="presentacion">
-        <div class="separador"></div>
-        <div class="contenedor-seccion grid-presentacion">
+<main>
+<!-- ============ INICIO ============ -->
+<section id="inicio" class="hero">
+  <h1 class="hero-title"><span>Isabel</span><span>Meléndez</span></h1>
+  <figure class="hero-photo"><img src="recursos/Isa.png" alt="Isabel Meléndez"></figure>
+  <span class="lbl pop l-top">Estudiante de Ingeniería en Sistemas</span>
+  <span class="lbl pop l-left">Desarrollo Web<br>Bases de Datos</span>
+  <span class="lbl pop l-right">Infraestructura y Redes</span>
+  <span class="lbl pop l-bl">Isabel Meléndez</span>
+  <span class="lbl pop l-br">2026 //</span>
+</section>
 
-          <div class="texto-presentacion">
-            <span class="desc">Soy</span>
-            <h1 class="titulo"><span>Isabel</span> Meléndez</h1>
-            <span class="rol-tag">Estudiante de Ingeniería en Sistemas</span>
+<section class="info">
+  <div class="info-grid">
+    <div class="info-col rv">
+      <h2 class="tag">//Soy</h2>
+      <p class="info-p">Me gusta crear soluciones digitales combinando ciberseguridad, software y desarrollo web, con un enfoque en crear tecnología funcional, segura y pensada para resolver problemas reales.</p>
+      <div class="btns">
+        <a href="#proyectos" class="btn btn--w">Ver proyectos ➔</a>
+        <a href="recursos/CV2026_ISABEL MELENDEZ_OF.pdf" class="btn" download>Descargar CV ➔</a>
+      </div>
+    </div>
+    <div class="info-col rv" style="--d:.15s">
+      <h2 class="tag">//Enfoque</h2>
+      <p class="mono">Desarrollo Web<br>Infraestructura y Redes<br>Bases de Datos</p>
+    </div>
+    <div class="info-col stats rv" style="--d:.3s">
+      <div><b>3</b><span>Proyectos destacados</span></div>
+      <div><b>1</b><span>Certificación activa</span></div>
+      <div><b>8</b><span>Semestre UMG</span></div>
+    </div>
+  </div>
+</section>
 
-            <div class="fila-etiquetas">
-              <span class="etiqueta">Desarrollo Web</span>
-              <span class="etiqueta">Infraestructura y Redes</span>
-              <span class="etiqueta">Bases de Datos</span>
-            </div>
+<div class="marquee" aria-hidden="true"><div class="track"><span>PORTAFOLIO&nbsp;&nbsp;ISABEL MELÉNDEZ&nbsp;&nbsp;</span></div></div>
 
-            <p class="descripcion-presentacion">
-              Me gusta crear soluciones digitales combinando ciberseguridad, software y desarrollo web,
-              con un enfoque en crear tecnología funcional, segura y pensada para resolver problemas reales.
-            </p>
+<!-- ============ PROYECTOS ============ -->
+<section id="proyectos" class="projects">
+  <div class="strip"><span>Contenido</span><span>2026 //</span></div>
+  <div class="index" data-stagger>
+    <a href="#p1" class="card rv"><i class="c1"><b>01</b></i><span>Sistema de<br>Reparto</span></a>
+    <a href="#p2" class="card rv"><i class="c2"><b>02</b></i><span>Ventas y Cuentas<br>por Cobrar</span></a>
+    <a href="#p3" class="card rv"><i class="c3"><b>03</b></i><span>Infraestructura<br>y Ciberseguridad</span></a>
+  </div>
+  <p class="strip strip--sub"><span>//Proyectos</span><span>Aquí puedes ver con qué tecnologías y herramientas construí cada proyecto, tal como fue hecho.</span></p>
 
-            <div class="fila-botones">
-              <a href="#proyectos" class="btn btn--proyectos">Ver proyectos ➔</a>
-              <a href="CV2026_ISABEL MELENDEZ_OF.pdf" class="btn btn--cv" download>Descargar CV ➔</a>
-            </div>
+  <!-- ---- Proyecto 01 ---- -->
+  <a href="#p1" class="divider d-k"><span class="d-n">01</span><span class="d-t"><b>Sistema de Reparto</b><small>//Proyecto</small></span><em>↗</em></a>
+  <article class="slide" id="p1">
+    <div class="strip"><span>Proyecto 01</span><span>2026 //</span></div>
+    <div class="slide-body">
+      <figure class="shot"><img src="img/proy1.png" alt="Sistema de Reparto" loading="lazy"></figure>
+      <div class="info-p2">
+        <h3 class="big rv">Sistema de<br>Reparto</h3>
+        <p class="desc rv" style="--d:.1s">Sistema de gestión logística desarrollado en C# con SQL Server para la administración de pedidos, usuarios y asignación de rutas de una empresa de reparto. Incluye control de roles y permisos, operaciones CRUD, asignación transaccional de rutas, y sincronización de datos entre máquinas virtuales mediante replicación de base de datos para garantizar alta disponibilidad.</p>
+        <ul class="tags rv" style="--d:.2s"><li>C#</li><li>SQL Server</li><li>Entity Framework</li><li>Git</li></ul>
+        <a href="https://github.com/IsabelMelendezz/Sistema_Gestion_2K26.git" target="_blank" rel="noopener" class="btn rv" style="--d:.3s">GitHub ↗</a>
+      </div>
+    </div>
+  </article>
 
-            <div class="fila-estadisticas">
-              <div class="estadistica">
-                <div class="icono-estadistica">🚀</div>
-                <span class="numero-estadistica">3</span>
-                <span class="etiqueta-estadistica">Proyectos<br>destacados</span>
-              </div>
+  <!-- ---- Proyecto 02 ---- -->
+  <a href="#p2" class="divider d-w"><span class="d-n">02</span><span class="d-t"><b>Ventas y Cuentas por Cobrar</b><small>//Proyecto</small></span><em>↗</em></a>
+  <article class="slide" id="p2">
+    <div class="strip"><span>Proyecto 02</span><span>2026 //</span></div>
+    <div class="slide-body">
+      <figure class="shot"><img src="img/proy2.png" alt="Supermercado — Ventas y Cuentas por Cobrar" loading="lazy"></figure>
+      <div class="info-p2">
+        <h3 class="big rv">Supermercado<br>Ventas y Cuentas<br>por Cobrar</h3>
+        <p class="desc rv" style="--d:.1s">Sistema de gestión de ventas y cuentas por cobrar desarrollado en Java con NetBeans, diseñado para administrar el ciclo completo de cotizaciones, ventas, validación de pagos, actualización de inventario y emisión de facturas. Incorpora operaciones CRUD, procesos transaccionales, generación de reportes con JasperReports, bitácora de acciones y validaciones de negocio, con integración a base de datos mediante JDBC bajo una arquitectura por capas.</p>
+        <ul class="tags rv" style="--d:.2s"><li>Java</li><li>NetBeans</li><li>JDBC</li><li>JasperReports</li><li>MySQL</li></ul>
+        <a href="https://github.com/IsabelMelendezz/proyectop32k25.git" target="_blank" rel="noopener" class="btn rv" style="--d:.3s">GitHub ↗</a>
+      </div>
+    </div>
+  </article>
 
-              <div class="estadistica">
-                <div class="icono-estadistica">🏅</div>
-                <span class="numero-estadistica">1</span>
-                <span class="etiqueta-estadistica">Certificación<br>activa</span>
-              </div>
+  <!-- ---- Proyecto 03 ---- -->
+  <a href="#p3" class="divider d-k"><span class="d-n">03</span><span class="d-t"><b>Infraestructura y Ciberseguridad</b><small>//Proyecto</small></span><em>↗</em></a>
+  <article class="slide" id="p3">
+    <div class="strip"><span>Proyecto 03</span><span>2026 //</span></div>
+    <div class="slide-body">
+      <figure class="shot"><img src="img/proy3.png" alt="Infraestructura Virtualizada y Ciberseguridad Empresarial" loading="lazy"></figure>
+      <div class="info-p2">
+        <h3 class="big rv">Infraestructura<br>Virtualizada y<br>Ciberseguridad<br>Empresarial</h3>
+        <p class="desc rv" style="--d:.1s">Arquitectura de red segmentada con DMZ, red interna y servidor bastión con firewall iptables, virtualizada sobre VirtualBox con Ubuntu Server. Incluye análisis de riesgos con metodología MAGERIT sobre más de 50 activos, alineado a controles ISO/IEC 27001:2013, replicación Master-Master en MySQL, proxy inverso Nginx, proxy Squid y VPN para acceso remoto seguro.</p>
+        <ul class="tags rv" style="--d:.2s"><li>Ubuntu Server</li><li>VirtualBox</li><li>iptables</li><li>Nginx</li><li>OpenVPN</li><li>ISO 27001</li></ul>
+        <a href="https://github.com/IsabelMelendezz/Nube_Privada_2K26.git" target="_blank" rel="noopener" class="btn rv" style="--d:.3s">GitHub ↗</a>
+      </div>
+    </div>
+  </article>
+</section>
 
-              <div class="estadistica">
-                <div class="icono-estadistica">🎓</div>
-                <span class="numero-estadistica">8</span>
-                <span class="etiqueta-estadistica">Semestre<br>UMG</span>
-              </div>
-            </div>
-          </div><!-- cierra texto-presentacion -->
+<!-- ============ TECNOLOGÍAS (carrusel) ============ -->
+<section id="tecnologias" class="tech">
+  <div class="strip"><span>Tecnologías dominadas</span><span>2026 //</span></div>
+  <div class="carousel" id="techCarousel"><div class="track"></div></div>
+</section>
 
-          <div class="logoPrincipal">
-            <img src="recursos/Isa.png" alt="Isabel Meléndez" class="gif-logo">
-          </div>
+<!-- ============ CERTIFICACIONES ============ -->
+<section id="certificaciones" class="sec sec-w">
+  <a href="#certificaciones" class="divider d-w"><span class="d-n">04</span><span class="d-t"><b>Certificaciones</b><small>//Próximamente</small></span><em>↗</em></a>
+</section>
 
-        </div><!-- cierra contenedor-seccion grid-presentacion -->
-      </section>
+<!-- ============ CONTACTO ============ -->
+<section id="contacto" class="sec sec-k">
+  <a href="#contacto" class="divider d-k"><span class="d-n">05</span><span class="d-t"><b>Contáctame</b><small>//Escríbeme</small></span><em>↗</em></a>
+  <div class="contact rv"><a href="https://github.com/IsabelMelendezz" target="_blank" rel="noopener">GitHub ↗</a></div>
+</section>
 
-      <!-- ============ PROYECTOS ============ -->
-      <section id="proyectos" class="projects">
-        <div class="section-inner">
-          <div class="section-head reveal">
-            <span class="eyebrow">Te presento mis </span>
-            <h2 class="section-title">Proyectos destacados</h2>
-            <p class="section-sub">Aquí puedes ver con qué tecnologías y herramientas construí cada proyecto, tal como fue hecho. 💻✨.</p>
-          </div>
-
-          <!-- ---- Proyecto 01 Reparto---- -->
-          <article class="project-panel project-panel--reparto reveal">
-            <div class="panel-visual">
-              <div class="device device--laptop">
-                <div class="device-screen">
-                  <img src="img/proy1.png" alt="Logo de CC" class="screen-img" />
-                </div>
-              </div>
-            </div>
-
-            <div class="panel-content">
-              <span class="project-index">Proyecto 01</span>
-              <h3 class="project-title">Sistema de Reparto</h3>
-              <p class="project-desc">
-                Sistema de gestión logística desarrollado en C# con SQL Server para la administración
-                de pedidos, usuarios y asignación de rutas de una empresa de reparto. Incluye control
-                de roles y permisos, operaciones CRUD, asignación transaccional de rutas, y sincronización
-                de datos entre máquinas virtuales mediante replicación de base de datos para garantizar
-                alta disponibilidad.
-              </p>
-              <div class="tag-row">
-                <span class="tag">C#</span><span class="tag">SQL Server</span>
-                <span class="tag">Entity Framework</span><span class="tag">Git</span>
-              </div>
-              <div class="btn-row">
-                <a href="https://github.com/IsabelMelendezz/Sistema_Gestion_2K26.git" target="_blank" rel="noopener" class="btn btn--ghost btn--sm">
-                  <!-- el vector de logo de github -->
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2 0 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.3 11.3 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.7 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .3z"/></svg>
-                  GitHub
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- ---- Proyecto 02 Sistema de Ventasr ---- -->
-          <article class="project-panel project-panel--reparto reveal">
-            <div class="panel-visual">
-              <div class="device device--laptop">
-                <div class="device-screen">
-                  <img src="img/proy2.png" alt="Logo de CC" class="screen-img" />
-                </div>
-              </div>
-            </div>
-
-            <div class="panel-content">
-              <span class="project-index">Proyecto 02</span>
-              <h3 class="project-title">Supermercado — Ventas y Cuentas por Cobrar</h3>
-              <p class="project-desc">
-                Sistema de gestión de ventas y cuentas por cobrar desarrollado en Java con NetBeans,
-                diseñado para administrar el ciclo completo de cotizaciones, ventas, validación de pagos,
-                actualización de inventario y emisión de facturas. Incorpora operaciones CRUD, procesos
-                transaccionales, generación de reportes con JasperReports, bitácora de acciones y
-                validaciones de negocio, con integración a base de datos mediante JDBC bajo una
-                arquitectura por capas.
-              </p>
-              <div class="tag-row">
-                <span class="tag">Java</span><span class="tag">NetBeans</span>
-                <span class="tag">JDBC</span><span class="tag">JasperReports</span><span class="tag">MySQL</span>
-              </div>
-              <div class="btn-row">
-                 <!-- el vector de logo de github -->
-                <a href="https://github.com/IsabelMelendezz/proyectop32k25.git" target="_blank" rel="noopener" class="btn btn--ghost btn--sm">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2 0 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.3 11.3 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.7 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .3z"/></svg>
-                  GitHub
-                </a>
-              </div>
-            </div>
-          </article>
-
-          <!-- ---- Proyecto 03 Infraestructura Virtualizada  ---- -->
-          <article class="project-panel project-panel--reparto reveal">
-            <div class="panel-visual">
-              <div class="device device--laptop">
-                <div class="device-screen">
-                  <img src="img/proy3.png" alt="Logo de CC" class="screen-img" />
-                </div>
-              </div>
-            </div>
-
-            <div class="panel-content">
-              <span class="project-index project-index--dark">Proyecto 03</span>
-              <h3 class="project-title">Infraestructura Virtualizada y Ciberseguridad Empresarial</h3>
-              <p class="project-desc">
-                Arquitectura de red segmentada con DMZ, red interna y servidor bastión con firewall
-                iptables, virtualizada sobre VirtualBox con Ubuntu Server. Incluye análisis de riesgos
-                con metodología MAGERIT sobre más de 50 activos, alineado a controles ISO/IEC 27001:2013,
-                replicación Master-Master en MySQL, proxy inverso Nginx, proxy Squid y VPN para acceso
-                remoto seguro.
-              </p>
-              <div class="tag-row">
-                <span class="tag tag--dark">Ubuntu Server</span><span class="tag tag--dark">VirtualBox</span>
-                <span class="tag tag--dark">iptables</span><span class="tag tag--dark">Nginx</span>
-                <span class="tag tag--dark">OpenVPN</span><span class="tag tag--dark">ISO 27001</span>
-              </div>
-              <div class="btn-row">
-                 <!-- el vector de logo de github -->
-                <a href="https://github.com/IsabelMelendezz/Nube_Privada_2K26.git" class="btn btn--ghost btn--sm" target="_blank" rel="noopener">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .3a12 12 0 00-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.6-4-1.6-.6-1.3-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.2 0 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.4-1.3-5.4-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.3 11.3 0 016 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.7 5.6-5.4 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0012 .3z"/></svg>
-                  GitHub
-                </a>
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section id="tecnologias" class="habilidades">
-        <h2>Tecnologías dominadas</h2>
-      </section>
-
-      <section id="certificaciones" class="certificaciones">
-        <h2>Sobre mí</h2>
-      </section>
-
-      <section id="contacto" class="contacto">
-        <h2>Contáctame</h2>
-      </section>
-
-      <section id="sobre-mi" class="sobre-mi">
-        <h2>Sobre mí</h2>
-      </section>
-
-    </main>
-
+<!-- ============ SOBRE MÍ ============ -->
+<section id="sobre-mi" class="sec sec-w">
+  <a href="#sobre-mi" class="divider d-w"><span class="d-n">06</span><span class="d-t"><b>Sobre mí</b><small>//Isabel Meléndez</small></span><em>↗</em></a>
+</section>
+</main>
+<script src="script.js"></script>
 </body>
 </html>
