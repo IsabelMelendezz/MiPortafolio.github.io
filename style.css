@@ -44,7 +44,8 @@ ul{list-style:none}
 /* ---------- INICIO: secuencia de carga ---------- */
 .hero{position:relative;min-height:100svh;overflow:hidden;background:var(--w)}
 .hero-title{position:absolute;left:0;right:0;top:11vh;z-index:1;text-align:center;font-weight:700;font-size:clamp(4rem,17vw,16rem);line-height:.86;letter-spacing:-.06em}
-.hero-title span{display:block;filter:blur(18px);opacity:0;transform:scale(1.04);transition:filter 1.4s var(--ease),opacity 1.2s,transform 1.4s var(--ease)}
+.hero-title{translate:0 var(--dy,0px)}
+.hero-title span{display:block;filter:blur(24px);opacity:0;translate:45vw 0;transition:filter 1.4s var(--ease),opacity 1s,translate 1.3s var(--ease)}
 .hero-title span:nth-child(2){transition-delay:.15s}
 .hero-photo{position:absolute;z-index:2;left:50%;bottom:0;width:min(46vw,540px);transform:translateX(-50%);clip-path:inset(100% 0 0 0);transition:clip-path 1.3s var(--ease) .5s}
 .hero-photo img{width:100%;filter:grayscale(1) contrast(1.05)}
@@ -55,7 +56,12 @@ ul{list-style:none}
 .l-bl{left:var(--pad);bottom:20px}
 .l-br{right:var(--pad);bottom:20px}
 .pop{opacity:0;transform:translateY(10px);transition:opacity .6s,transform .6s}
-.ready .hero-title span{filter:none;opacity:1;transform:none}
+/* intro (fases que agrega script.js): 1 el nombre entra · 2 se abre y crece la foto · 3 la foto llena la pantalla · ready el nombre vuelve a su sitio */
+.i1 .hero-title span{filter:none;opacity:1;translate:0 0}
+.i2 .hero-title span:first-child{translate:0 calc(var(--ch)/-2 - 4px)}
+.i2 .hero-title span:last-child{translate:0 calc(var(--ch)/2 + 4px)}
+.ready .hero-title{translate:0 0;transition:translate 1.4s var(--ease)}
+.ready .hero-title span,.ready .hero-title span:first-child,.ready .hero-title span:last-child{filter:none;opacity:1;translate:0 0}
 .ready .hero-photo{clip-path:inset(0)}
 .ready .pop{opacity:1;transform:none}
 .ready .l-top{transition-delay:1.2s}.ready .l-left{transition-delay:1.4s}.ready .l-right{transition-delay:1.6s}.ready .l-bl,.ready .l-br{transition-delay:1.8s}
@@ -76,10 +82,12 @@ ul{list-style:none}
   .l-bl{grid-area:bl}
   .l-br{grid-area:br;text-align:right}
 
-
-  .hero::before{content:"";position:absolute;inset:0 0 auto 0;height:64%;z-index:0;pointer-events:none;background:url("img/laptop.png") center/cover no-repeat;filter:grayscale(1);opacity:.28;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 45%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 45%,transparent 100%)}
-  /* tres (+) */
-  .hero::after{--c:linear-gradient(var(--k),var(--k));--s:22px;content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background-repeat:no-repeat;
+  /* fondo: laptop.png en gris, muy tenue, que se desvanece hacia el blanco (cambia la ruta si la guardas en otra carpeta) */
+  .hero::before{content:"";position:absolute;inset:0 0 auto 0;height:64%;z-index:0;pointer-events:none;background:url("img/laptop.png") center/cover no-repeat;filter:grayscale(1);opacity:0;transition:opacity 1.6s ease .3s;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 45%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 45%,transparent 100%)}
+  .ready .hero::before{opacity:.28}
+  .ready .hero::after{opacity:1}
+  /* tres cruces finas decorativas (+) */
+  .hero::after{--c:linear-gradient(var(--k),var(--k));--s:22px;content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .8s ease 1.6s;background-repeat:no-repeat;
     background-image:var(--c),var(--c),var(--c),var(--c),var(--c),var(--c);
     background-size:var(--s) 1px,1px var(--s),var(--s) 1px,1px var(--s),var(--s) 1px,1px var(--s);
     background-position:
@@ -91,7 +99,17 @@ ul{list-style:none}
       right calc(var(--pad) + 11px) top calc(80% - 11px)}
 }
 
-/* ---------- BANDA con info ---------- */
+/* ---------- INTRO: tarjeta de foto que se abre entre las dos líneas del nombre ---------- */
+:root{--ch:clamp(120px,calc(var(--L,60px)*.8),34svh);--cw:clamp(140px,calc(var(--ch)*1.25),70vw)}
+.intro-card{position:fixed;left:50%;top:50%;z-index:60;width:var(--cw);height:0;translate:-50% -50%;overflow:hidden;background:#d6d6d6;pointer-events:none;transition:width 1.2s var(--ease),height 1.2s var(--ease)}
+.intro-card img{position:absolute;left:50%;top:50%;translate:-50% -34%;width:100vw;height:100svh;max-width:none;object-fit:cover;object-position:50% 20%;filter:grayscale(1) contrast(1.05)}
+.i2 .intro-card{height:var(--ch)}
+.i3 .intro-card{width:100vw;height:100svh}
+.ready .intro-card{opacity:0;transition:opacity 1s .45s}
+body:not(.ready) .nav{opacity:0;pointer-events:none}
+.nav{transition:opacity .8s .6s}
+
+/* ---------- BANDA NEGRA con info ---------- */
 .info{background:var(--k);color:var(--w);padding:clamp(48px,8vw,110px) var(--pad)}
 .info-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:clamp(24px,4vw,64px)}
 .tag{display:block;margin-bottom:14px;color:var(--w);font-weight:700}
@@ -182,4 +200,5 @@ ul{list-style:none}
   *{animation:none!important;transition:none!important}
   .rv,.hero-title span,.pop{opacity:1;filter:none;transform:none}
   .shot,.hero-photo{clip-path:none}
+  .intro-card{display:none}
 }

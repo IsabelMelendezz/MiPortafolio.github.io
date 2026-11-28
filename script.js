@@ -1,8 +1,28 @@
 const $ = (s, c = document) => c.querySelector(s);
 const $$ = (s, c = document) => [...c.querySelectorAll(s)];
 
-// 1) secuencia de carga del inicio
-addEventListener('load', () => requestAnimationFrame(() => document.body.classList.add('ready')));
+// 1) intro: el nombre entra, se abre una foto entre las dos líneas, llena la pantalla y todo vuelve a su lugar
+const card = $('#introCard');
+const startIntro = () => {
+  const b = document.body, root = document.documentElement, t = $('.hero-title');
+  // sin animación si el usuario la reduce o si entra directo a una sección (#proyectos, etc.)
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches || location.hash) { b.classList.add('ready'); card.remove(); return; }
+  scrollTo({ top: 0, behavior: 'instant' });
+  // mido el nombre para centrarlo en pantalla y para saber cuánto separar las dos líneas
+  const r = t.getBoundingClientRect();
+  t.style.setProperty('--dy', (innerHeight / 2 - (r.top + r.height / 2)) + 'px');
+  root.style.setProperty('--L', t.firstElementChild.getBoundingClientRect().height + 'px');
+  b.style.overflow = 'hidden';
+  const timers = [];
+  const at = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const end = () => { timers.forEach(clearTimeout); b.classList.add('i1', 'ready'); b.style.overflow = ''; removeEventListener('pointerdown', end); setTimeout(() => card.remove(), 2200); };
+  addEventListener('pointerdown', end, { once: true }); // un toque salta la intro
+  requestAnimationFrame(() => b.classList.add('i1'));
+  at(1900, () => b.classList.add('i2'));
+  at(3300, () => b.classList.add('i3'));
+  at(4600, end);
+};
+document.readyState === 'complete' ? document.fonts.ready.then(startIntro) : addEventListener('load', () => document.fonts.ready.then(startIntro));
 
 // 2) tecnologías: genero el carrusel y lo duplico para que el loop sea continuo
 const tech = [
