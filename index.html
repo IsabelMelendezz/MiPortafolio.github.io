@@ -12,7 +12,12 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="icon" href="img/LogoIsa.png" type="image/png">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="contenido.css?v=1">
+<!-- red de seguridad: si script.js no carga o falla, a los 4 s se muestra todo sin animaciones -->
+<style>.fs .rv,.fs .pop,.fs .hero-title span{opacity:1!important;filter:none!important;transform:none!important;translate:none!important}.fs .hero-photo,.fs .shot{clip-path:inset(0)!important}.fs .nav{opacity:1!important;pointer-events:auto!important}.fs .intro-card{display:none!important}</style>
+<noscript><style>.rv,.pop,.hero-title span{opacity:1!important;filter:none!important;transform:none!important;translate:none!important}.hero-photo,.shot{clip-path:inset(0)!important}.nav{opacity:1!important}.intro-card{display:none!important}</style></noscript>
+<script>setTimeout(function(){if(!window.__ok)document.documentElement.classList.add('fs')},4000)</script>
 </head>
 <body>
 <div class="intro-card" id="introCard" aria-hidden="true"><img src="recursos/Isa.png" alt=""></div>
@@ -65,27 +70,29 @@
   </div>
 </section>
 
-<div class="marquee" aria-hidden="true"><div class="track"><span>CONOCE MI&nbsp;&nbsp;PORTAFOLIO&nbsp;&nbsp;</span></div></div>
+<div class="marquee" aria-hidden="true"><div class="track"><span>PORTAFOLIO&nbsp;&nbsp;ISABEL MELÉNDEZ&nbsp;&nbsp;</span></div></div>
 
 <!-- ============ PROYECTOS ============ -->
 <section id="proyectos" class="projects">
   <div class="strip"><span>Contenido</span><span>2026 //</span></div>
   <div class="index" data-stagger>
-    <a href="#p1" class="card rv"><i class="c1"><b>01</b></i><span>Sistema de<br>Reparto</span></a>
-    <a href="#p2" class="card rv"><i class="c2"><b>02</b></i><span>Ventas y Cuentas<br>por Cobrar</span></a>
-    <a href="#p3" class="card rv"><i class="c3"><b>03</b></i><span>Infraestructura<br>y Ciberseguridad</span></a>
+    <a href="#p1" class="tile t1 rv"><i class="t-top"><b>01</b></i><div class="t-body"><span class="t-lbl">Sistema de<br>Reparto</span><em class="t-ast">*</em><img class="t-ico" src="img/logos/nortek.png" alt="Logo de Nortek" decoding="async"></div></a>
+    <a href="#p2" class="tile t2 rv"><i class="t-top"><b>02</b></i><div class="t-body"><span class="t-lbl">ERP Empresarial<br>Recursos Humanos</span><em class="t-ast">*</em><img class="t-ico" src="img/logos/embutidos.png" alt="Logo de Embutidos de Calidad S.A." decoding="async"></div></a>
+    <a href="#p3" class="tile t3 rv"><i class="t-top"><b>03</b></i><div class="t-body"><span class="t-lbl">Gestión de Inventario<br>y Préstamos</span><em class="t-ast">*</em><img class="t-ico" src="img/logos/nova.png" alt="Logo de Nova Equipos" decoding="async"></div></a>
   </div>
   <p class="strip strip--sub"><span>//Proyectos</span><span>Aquí puedes ver con qué tecnologías y herramientas construí cada proyecto, tal como fue hecho.</span></p>
 
   <!-- ---- Proyecto 01 ---- -->
-  <a href="#p1" class="divider d-k"><span class="d-n">01</span><span class="d-t"><b>Sistema de Reparto</b><small>//Proyecto</small></span><em>↗</em></a>
+  <a href="#p1" class="divider d-k"><span class="d-n">01</span><span class="d-t"><b>Gestión Logística y Asignación de Rutas</b><small>//Nortek</small></span><em>↗</em></a>
   <article class="slide" id="p1">
     <div class="strip"><span>Proyecto 01</span><span>2026 //</span></div>
     <div class="slide-body">
-      <figure class="shot"><img src="img/proy1.png" alt="Sistema de Reparto" loading="lazy"></figure>
+      <figure class="shot"><img src="img/proy1.png" alt="Sistema de Reparto" decoding="async"></figure>
       <div class="info-p2">
         <h3 class="big rv">Sistema de<br>Reparto</h3>
-        <p class="desc rv" style="--d:.1s">Sistema de gestión logística desarrollado en C# con SQL Server para la administración de pedidos, usuarios y asignación de rutas de una empresa de reparto. Incluye control de roles y permisos, operaciones CRUD, asignación transaccional de rutas, y sincronización de datos entre máquinas virtuales mediante replicación de base de datos para garantizar alta disponibilidad.</p>
+        <p class="desc rv" style="--d:.1s">Sistema de gestión logística desarrollado en C# con SQL Server para la administración de pedidos, usuarios y asignación 
+          de rutas de una empresa de reparto. Incluye control de roles y permisos, operaciones CRUD, asignación transaccional de rutas, y sincronización de datos entre máquinas 
+          virtuales mediante replicación de base de datos para garantizar alta disponibilidad.</p>
         <ul class="tags rv" style="--d:.2s"><li>C#</li><li>SQL Server</li><li>Entity Framework</li><li>Git</li></ul>
         <a href="https://github.com/IsabelMelendezz/Sistema_Gestion_2K26.git" target="_blank" rel="noopener" class="btn rv" style="--d:.3s">GitHub ↗</a>
       </div>
@@ -93,31 +100,40 @@
   </article>
 
   <!-- ---- Proyecto 02 ---- -->
-  <a href="#p2" class="divider d-w"><span class="d-n">02</span><span class="d-t"><b>Ventas y Cuentas por Cobrar</b><small>//Proyecto</small></span><em>↗</em></a>
+  <a href="#p2" class="divider d-w"><span class="d-n">02</span><span class="d-t"><b>ERP Empresarial</b><small>//Embutidos de Calidad S.A</small></span><em>↗</em></a>
   <article class="slide" id="p2">
     <div class="strip"><span>Proyecto 02</span><span>2026 //</span></div>
     <div class="slide-body">
-      <figure class="shot"><img src="img/proy2.png" alt="Supermercado — Ventas y Cuentas por Cobrar" loading="lazy"></figure>
+      <figure class="shot"><img src="img/proy2.png" alt="Módulo de Recursos Humanos" decoding="async"></figure>
       <div class="info-p2">
-        <h3 class="big rv">Supermercado<br>Ventas y Cuentas<br>por Cobrar</h3>
-        <p class="desc rv" style="--d:.1s">Sistema de gestión de ventas y cuentas por cobrar desarrollado en Java con NetBeans, diseñado para administrar el ciclo completo de cotizaciones, ventas, validación de pagos, actualización de inventario y emisión de facturas. Incorpora operaciones CRUD, procesos transaccionales, generación de reportes con JasperReports, bitácora de acciones y validaciones de negocio, con integración a base de datos mediante JDBC bajo una arquitectura por capas.</p>
-        <ul class="tags rv" style="--d:.2s"><li>Java</li><li>NetBeans</li><li>JDBC</li><li>JasperReports</li><li>MySQL</li></ul>
-        <a href="https://github.com/IsabelMelendezz/proyectop32k25.git" target="_blank" rel="noopener" class="btn rv" style="--d:.3s">GitHub ↗</a>
+        <h3 class="big rv">Desarrollo del <br>Módulo de<br>Recursos Humanos</h3>
+        <p class="desc rv" style="--d:.1s"> Sistema ERP de escritorio desarrollado en C# (.NET Framework 4.8) y MySQL para la gestión de Recursos Humanos, Ventas, Compras, Bancos y 
+          Seguridad de una empresa de embutidos. Participé como coordinadora general de un equipo de 39 integrantes, divididos en diferentes áreas tales como integración, pruebas,
+           infraestructura y áreas de desarrollo de módulos ERP. Además, fui responsable del desarrollo del módulo de Recursos Humanos, implementando el proceso de Cierre de Nóminas 
+           con validaciones, control de permisos por rol, integración con Contabilidad y registro de auditoría. El proyecto incluyó arquitectura MVC en tres capas, reportes RDLC, pruebas unitarias con 
+           MSTest, gestión de versiones con Git/GitHub y despliegue de base de datos MySQL en servidores Linux virtualizados.
+        </p>
+        <ul class="tags rv" style="--d:.2s"><li>C#</li><li>.NET Framework 4.8</li><li>MySQL</li><li>Arquitectura MVC</li><li>RDLC</li><li>MSTest</li><li>Git / GitHub</li><li>Linux</li></ul>
+        <a href="https://github.com/IsabelMelendezz/proyectoasis22k26-RRHH.git" target="_blank" rel="noopener" class="btn rv" style="--d:.3s">GitHub ↗</a>
       </div>
     </div>
   </article>
 
   <!-- ---- Proyecto 03 ---- -->
-  <a href="#p3" class="divider d-k"><span class="d-n">03</span><span class="d-t"><b>Infraestructura y Ciberseguridad</b><small>//Proyecto</small></span><em>↗</em></a>
+  <a href="#p3" class="divider d-k"><span class="d-n">03</span><span class="d-t"><b>Sistema gestión de Inventario</b><small>//Nova Equipos</small></span><em>↗</em></a>
   <article class="slide" id="p3">
     <div class="strip"><span>Proyecto 03</span><span>2026 //</span></div>
     <div class="slide-body">
-      <figure class="shot"><img src="img/proy3.png" alt="Infraestructura Virtualizada y Ciberseguridad Empresarial" loading="lazy"></figure>
+      <figure class="shot"><img src="img/proy3.png" alt="Sistema gestión de Inventario" decoding="async"></figure>
       <div class="info-p2">
-        <h3 class="big rv">Infraestructura<br>Virtualizada y<br>Ciberseguridad<br>Empresarial</h3>
-        <p class="desc rv" style="--d:.1s">Arquitectura de red segmentada con DMZ, red interna y servidor bastión con firewall iptables, virtualizada sobre VirtualBox con Ubuntu Server. Incluye análisis de riesgos con metodología MAGERIT sobre más de 50 activos, alineado a controles ISO/IEC 27001:2013, replicación Master-Master en MySQL, proxy inverso Nginx, proxy Squid y VPN para acceso remoto seguro.</p>
-        <ul class="tags rv" style="--d:.2s"><li>Ubuntu Server</li><li>VirtualBox</li><li>iptables</li><li>Nginx</li><li>OpenVPN</li><li>ISO 27001</li></ul>
-        <a href="https://github.com/IsabelMelendezz/Nube_Privada_2K26.git" target="_blank" rel="noopener" class="btn rv" style="--d:.3s">GitHub ↗</a>
+        <h3 class="big rv">Gestión de Inventarios<br>y Préstamos</h3>
+        <p class="desc rv" style="--d:.1s">Sistema web de gestión de inventario y préstamo de equipo universitario, desarrollado con HTML5, CSS, JavaScript, PHP y MySQL. 
+          Permite administrar el inventario de equipos y controlar los procesos de préstamo mediante acceso basado en roles. Los estudiantes pueden visualizar y solicitar 
+          únicamente el equipo disponible para su carrera, mientras que los empleados gestionan solicitudes, monitorean existencias y consultan indicadores a través de un 
+          dashboard con filtros por fecha. Para equipos de alto valor, el sistema incorpora un flujo de aprobación previo al préstamo. El administrador cuenta con acceso 
+          completo a la gestión y configuración del sistema.</p>
+        <ul class="tags rv" style="--d:.2s"><li>HTML5</li><li>CSS</li><li>JavaScript</li><li>PHP</li><li>MySQL</li></ul>
+        <a href="https://github.com/CarlosDCR1/Nova_Equipos.git" target="_blank" rel="noopener" class="btn rv" style="--d:.3s">GitHub ↗</a>
       </div>
     </div>
   </article>
@@ -145,6 +161,6 @@
   <a href="#sobre-mi" class="divider d-w"><span class="d-n">06</span><span class="d-t"><b>Sobre mí</b><small>//Isabel Meléndez</small></span><em>↗</em></a>
 </section>
 </main>
-<script src="script.js?v=9"></script>
+<script src="script.js?v=14"></script>
 </body>
 </html>
