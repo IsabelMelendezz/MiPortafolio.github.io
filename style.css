@@ -85,7 +85,7 @@ ul{list-style:none}
   .hero::before{content:"";position:absolute;inset:0 0 auto 0;height:64%;z-index:0;pointer-events:none;background:url("img/laptop.png") center/cover no-repeat;filter:grayscale(1);opacity:0;transition:opacity 1.6s ease .3s;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 45%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 45%,transparent 100%)}
   .ready .hero::before{opacity:.28}
   .ready .hero::after{opacity:1}
-  /* tres cruces finas decorativas (+) */
+  /* tres cruces finas decorativas (+)
   .hero::after{--c:linear-gradient(var(--k),var(--k));--s:22px;content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .8s ease 1.6s;background-repeat:no-repeat;
     background-image:var(--c),var(--c),var(--c),var(--c),var(--c),var(--c);
     background-size:var(--s) 1px,1px var(--s),var(--s) 1px,1px var(--s),var(--s) 1px,1px var(--s);
@@ -93,9 +93,9 @@ ul{list-style:none}
       left var(--pad) top 24%,
       left calc(var(--pad) + 11px) top calc(24% - 11px),
       right var(--pad) top 37%,
-      right calc(var(--pad) + 11px) top calc(37% - 11px),
+      right calc(var(--pad) + 11px) top calc(37% - 8px),
       right var(--pad) top 80%,
-      right calc(var(--pad) + 11px) top calc(80% - 11px)}
+      right calc(var(--pad) + 11px) top calc(80% - 11px)} */
 }
 
 /* ---------- INTRO: tarjeta de foto que se abre entre las dos líneas del nombre ---------- */
