@@ -82,4 +82,41 @@ toggle.addEventListener('click', () => setMenu(!menu.classList.contains('is-open
 links.forEach(l => l.addEventListener('click', () => setMenu(false)));
 addEventListener('keydown', e => e.key === 'Escape' && setMenu(false));
 
+// 6) animaciones de proyectos
+// 6a) títulos grandes: separo cada línea (<br>) para que suba desde una máscara
+$$('.big').forEach(h => {
+  const lines = h.innerHTML.split(/<br\s*\/?>/i).map(s => s.trim()).filter(Boolean);
+  h.setAttribute('aria-label', lines.join(' '));
+  h.innerHTML = lines.map((l, i) => `<span class="ln" aria-hidden="true"><span style="--i:${i}">${l}</span></span>`).join('');
+  h.classList.add('split');
+});
+
+// 6b) los logos 3D se inclinan hacia el cursor
+$$('.tile').forEach(t => {
+  t.addEventListener('pointermove', e => {
+    const r = t.getBoundingClientRect();
+    t.style.setProperty('--px', ((e.clientX - r.left) / r.width * 2 - 1).toFixed(3));
+    t.style.setProperty('--py', ((e.clientY - r.top) / r.height * 2 - 1).toFixed(3));
+  });
+  t.addEventListener('pointerleave', () => { t.style.setProperty('--px', 0); t.style.setProperty('--py', 0); });
+});
+
+// 6c) clic en una tarjeta o en el título de un proyecto: centra título + imagen + contenido en la pantalla
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const focusProject = id => {
+  const art = document.getElementById(id), div = art && art.previousElementSibling;
+  if (!art || !div) return;
+  const top = div.getBoundingClientRect().top + scrollY, bottom = art.getBoundingClientRect().bottom + scrollY;
+  const h = bottom - top, navH = nav.offsetHeight, room = innerHeight - navH;
+  // si el proyecto cabe en pantalla lo centro; si es más alto, dejo el título justo debajo del menú
+  const y = h <= room ? top - navH - (room - h) / 2 : top - navH - 8;
+  scrollTo({ top: Math.max(0, y), behavior: reduceMotion ? 'auto' : 'smooth' });
+  $$('.divider.is-active').forEach(d => d.classList.remove('is-active'));
+  div.classList.add('is-active');
+};
+$$('a.tile, a.divider').forEach(a => {
+  const id = (a.getAttribute('href') || '').slice(1);
+  if (/^p\d+$/.test(id)) a.addEventListener('click', e => { e.preventDefault(); focusProject(id); });
+});
+
 window.__ok = true; // avisa a la red de seguridad del HTML que el script cargó bien
