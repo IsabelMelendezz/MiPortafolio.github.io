@@ -409,3 +409,19 @@ body:not(.ready) .nav{opacity:0;pointer-events:none}
   -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='square'%3E%3Cpath d='M5 19 19 5M8 5h11v11'/%3E%3C/svg%3E") center/contain no-repeat;
           mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='square'%3E%3Cpath d='M5 19 19 5M8 5h11v11'/%3E%3C/svg%3E") center/contain no-repeat}
 body{font-variant-emoji:text}
+
+/* ---------- PARA MIS DEMOS ---------- */
+.slide .demo{max-width:1280px;margin:calc(-1*clamp(20px,4vw,60px)) auto 0;padding:0 var(--pad) clamp(40px,7vw,100px)}
+.demo-btn,.demo iframe{display:block;width:100%;aspect-ratio:16/9;border:0;background:var(--k)}
+.demo-btn{position:relative;overflow:hidden;cursor:pointer;padding:0;text-align:left;font:inherit;color:var(--w)}
+.demo-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.8);transition:transform 1.2s var(--ease),filter .6s}
+.demo-btn:hover .demo-poster{transform:scale(1.05);filter:brightness(.95)}
+.demo-meta{position:absolute;z-index:2;left:clamp(14px,2.4vw,32px);bottom:clamp(14px,2.4vw,32px);display:flex;flex-direction:column;gap:4px}
+.demo-meta small{font-family:var(--mono);font-size:.72rem;text-transform:uppercase;letter-spacing:.02em;color:var(--g1)}
+.demo-meta b{font-size:clamp(1.2rem,3vw,2.4rem);font-weight:700;letter-spacing:-.04em;line-height:1}
+.demo-time{position:absolute;z-index:2;right:clamp(14px,2.4vw,32px);bottom:clamp(14px,2.4vw,32px);padding:5px 12px;border:1px solid currentColor;border-radius:999px;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.02em}
+.demo-play{position:absolute;z-index:2;left:50%;top:50%;translate:-50% -50%;width:clamp(56px,9vw,96px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:var(--w);color:var(--k);transition:transform .5s var(--ease)}
+.demo-play svg{width:42%;fill:currentColor;margin-left:6%}
+.demo-play::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid var(--w);animation:demo-pulso 2.4s ease-out infinite}
+.demo-btn:hover .demo-play{transform:scale(1.12)}
+@keyframes demo-pulso{from{transform:scale(1);opacity:.8}to{transform:scale(1.7);opacity:0}}

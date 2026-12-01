@@ -119,4 +119,29 @@ $$('a.tile, a.divider').forEach(a => {
   if (/^p\d+$/.test(id)) a.addEventListener('click', e => { e.preventDefault(); focusProject(id); });
 });
 
+
+// 7) demos en video: portada con play; el video de YouTube se carga solo al hacer clic
+const stopDemo = d => {
+  const f = $('iframe', d);
+  if (f) { f.replaceWith(d._btn); d.classList.remove('playing'); }
+};
+$$('.demo').forEach(d => {
+  const btn = $('.demo-btn', d);
+  d._btn = btn;
+  btn.addEventListener('click', () => {
+    const id = d.dataset.yt;
+    if (!id || id.startsWith('VIDEO_ID')) { console.warn('Falta el ID de YouTube en data-yt'); return; }
+    // abriendo el archivo directo (file://) YouTube no deja incrustar: en ese caso lo abre en una pestaña nueva
+    if (location.protocol === 'file:') { window.open('https://youtu.be/' + id, '_blank', 'noopener'); return; }
+    $$('.demo.playing').forEach(stopDemo); // solo un video a la vez
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&playsinline=1`;
+    f.title = d.dataset.title || 'Demo del proyecto';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    d.classList.add('playing');
+    btn.replaceWith(f);
+  });
+});
 window.__ok = true; // avisa a la red de seguridad del HTML que el script cargó bien
