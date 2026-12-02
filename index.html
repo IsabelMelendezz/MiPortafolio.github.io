@@ -12,11 +12,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <link rel="icon" href="img/LogoIsa.png" type="image/png">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=20">
 <link rel="stylesheet" href="contenido.css?v=4">
 
 <style>.fs .rv,.fs .pop,.fs .hero-title span{opacity:1!important;filter:none!important;transform:none!important;translate:none!important}.fs .hero-photo,.fs .shot{clip-path:inset(0)!important}.fs .nav{opacity:1!important;pointer-events:auto!important}.fs .intro-card{display:none!important}</style>
 <noscript><style>.rv,.pop,.hero-title span{opacity:1!important;filter:none!important;transform:none!important;translate:none!important}.hero-photo,.shot{clip-path:inset(0)!important}.nav{opacity:1!important}.intro-card{display:none!important}</style></noscript>
+<!-- Acerca de mí: cada foto lleva su propio fondo sólido para que, al cambiar, la anterior no se transparente -->
+<style>.ab-photo img{background:#d6d6d6}.ab-photo img:nth-child(2){background:#bdbdbd}.ab-photo img:nth-child(3){background:#ececec}</style>
 <script>setTimeout(function(){if(!window.__ok)document.documentElement.classList.add('fs')},4000)</script>
 </head>
 
@@ -30,7 +32,7 @@
     <li><a href="#tecnologias" class="nav-link">Tecnologías</a></li>
     <li><a href="#certificaciones" class="nav-link">Certificaciones</a></li>
     <li><a href="#contacto" class="nav-link">Contacto</a></li>
-    <li><a href="#sobre-mi" class="nav-link">Sobre mí</a></li>
+    <li><a href="#sobre-mi" class="nav-link">Acerca de mí</a></li>
     <li><a href="recursos/CV2026_ISABEL MELENDEZ_OF.pdf" class="nav-cv" download>Resume ➔</a></li>
   </ul>
   <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false"><span></span><span></span></button>
@@ -53,8 +55,8 @@
   <div class="info-grid">
     <div class="info-col rv">
       <h2 class="tag">¡Hola!</h2>
-      <p class="info-p">Soy Isabel Meléndez, tengo 22 años y me apasiona el desarrollo de software.
-         Me gusta crear soluciones digitales mediante el desarrollo de aplicaciones y desarrollo web.
+      <p class="info-p">Soy Isabel Meléndez, tengo 22 años y
+         me gusta crear soluciones digitales mediante el desarrollo de aplicaciones y desarrollo web.
           También me interesan las áreas de infraestructura, redes y ciberseguridad. Disfruto combinar
            la creatividad con la tecnología para desarrollar soluciones funcionales, seguras e 
            innovadoras, procurando siempre que sean escalables, fáciles de mantener y capaces de 
@@ -131,7 +133,7 @@
         <a href="https://github.com/IsabelMelendezz/proyectoasis22k26-RRHH.git" target="_blank" rel="noopener" class="btn rv" style="--d:.3s">GitHub ↗</a>
       </div>
     </div>
-        <div class="demo rv" data-yt="JYF-p_WtPf0" data-title="Demo: ERP Módulo de Recursos Humanos">
+    <div class="demo rv" data-yt="JYF-p_WtPf0" data-title="Demo: ERP Módulo de Recursos Humanos">
       <button class="demo-btn" type="button" aria-label="Reproducir demo: Módulo de Recursos Humanos">
         <img class="demo-poster" src="img/demo2.png" alt="" decoding="async">
         <span class="demo-meta"><small>//Demo</small><b>Ver el módulo en acción</b></span>
@@ -158,7 +160,7 @@
         <a href="https://github.com/CarlosDCR1/Nova_Equipos.git" target="_blank" rel="noopener" class="btn rv" style="--d:.3s">GitHub ↗</a>
       </div>
     </div>
-        <div class="demo rv" data-yt="7bYeUZqQH7Q" data-title="Demo: Gestión de Inventarios y Préstamos">
+    <div class="demo rv" data-yt="7bYeUZqQH7Q" data-title="Demo: Gestión de Inventarios y Préstamos">
       <button class="demo-btn" type="button" aria-label="Reproducir demo: Gestión de Inventarios y Préstamos">
         <img class="demo-poster" src="img/demo3.png" alt="" decoding="async">
         <span class="demo-meta"><small>//Demo</small><b>Ver el sistema en acción</b></span>
@@ -177,7 +179,7 @@
 
 <!-- ============ CERTIFICACIONES ============ -->
 <section id="certificaciones" class="sec sec-w">
-  <a href="#certificaciones" class="divider d-w"><span class="d-n">04</span><span class="d-t"><b>Certificaciones</b><small>//Cisco</small></span><em>↗</em></a>
+  <a href="#certificaciones" class="divider d-w"><span class="d-n">04</span><span class="d-t"><b>Certificaciones</b><small>//Cisco y AWS</small></span><em>↗</em></a>
   <div class="certs">
     <a class="cert rv" href="https://www.credly.com/badges/0cb0a666-e111-40eb-af40-2f228839164c/linked_in?t=tglmoa" target="_blank" rel="noopener">
       <img class="cert-img" src="img/certs/cisco-ethical-hacker.png" alt="Insignia Cisco Ethical Hacker" decoding="async">
@@ -188,6 +190,16 @@
         <span class="btn">Verificar en Credly ↗</span>
       </div>
     </a>
+
+    <div class="cert rv" style="--d:.15s">
+      <img class="cert-img" src="img/certs/aws-certified.png" alt="Insignia de certificación AWS" decoding="async">
+      <div class="cert-t">
+        <small>//AWS Skill Builder</small>
+        <b>AWS Cloud Practitioner Essentials</b>
+        <p>EN CURSO | Próximamente estará aquí el reconocimiento de competencias en servicios cloud de AWS.</p>
+        <span class="btn">¡Próximamente podrás verificarlo!</span>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -210,11 +222,56 @@
   </div>
 </section>
 
-<!-- ============ SOBRE MÍ ============ -->
+<!-- ============ ACERCA DE MÍ ============ -->
 <section id="sobre-mi" class="sec sec-w">
-  <a href="#sobre-mi" class="divider d-w"><span class="d-n">06</span><span class="d-t"><b>Sobre mí</b><small>//Isabel Meléndez</small></span><em>↗</em></a>
+  <a href="#sobre-mi" class="divider d-w"><span class="d-n">06</span><span class="d-t"><b>Acerca de mí</b><small>//Isabel Meléndez</small></span><em>↗</em></a>
+
+  <div class="acerca" id="about">
+    <div class="ac-in">
+
+      <!-- Escenario con título, banda negra y fotos animadas (computadora y tablet) -->
+      <div class="ac-stage">
+        <div class="ac-band"></div>
+        <div class="ac-bar"></div>
+        <div class="ac-wedge"></div>
+
+        <h3 class="ac-title" aria-label="Acerca de mí"><span aria-hidden="true">Acerca de</span></h3>
+        <p class="ac-me" aria-hidden="true"><i style="--i:0">m</i><i style="--i:1">í</i><i style="--i:2">.</i></p>
+
+        <div class="ac-photo" id="acPhoto">
+          <div class="ac-slide cut on" data-cap=""><img src="img/isa2.png" alt="Isabel Meléndez" decoding="async"></div>
+          <div class="ac-slide art" data-cap="📍Ciudad Cayala"><img src="img/pintura-1.jpeg" alt="Pintura hecha por Isabel" decoding="async"></div>
+          <div class="ac-slide art" data-cap=""><img src="img/acerca-3.jpeg" alt="Pintura hecha por Isabel" decoding="async"></div>
+        </div>
+
+        <span class="ac-cap" id="acCap">//Isabel</span>
+      </div>
+
+    
+      <figure class="ac-fixed"><img src="img/isa2.png" alt="Isabel Meléndez" decoding="async"></figure>
+
+      <!-- Descripción -->
+      <div class="ac-text" id="acText">
+        <p>Soy estudiante del octavo ciclo de Ingeniería en Sistemas en la Universidad Mariano Gálvez de Guatemala. Me considero una persona autodidacta, responsable y siempre dispuesta a aprender cosas nuevas. Me gusta enfrentar retos, buscar soluciones y mantenerme en constante crecimiento tanto a nivel personal como profesional.</p>
+        <p>Durante mi etapa universitaria he tenido la oportunidad de liderar equipos de trabajo, una experiencia que me ha permitido fortalecer mis habilidades de comunicación, organización y coordinación, además de aprender a colaborar con diferentes personas para alcanzar objetivos en común.</p>
+        <p>También me apasionan el arte y la pintura, y considero que esa creatividad forma parte de mi manera de desarrollar software. Por eso disfruto crear aplicaciones que no solo sean funcionales, sino también visualmente atractivas y agradables para quienes las utilizan.</p>
+      </div>
+
+      <!-- Slider de fotos -->
+      <div class="ac-gal" id="acGal">
+        <button class="ac-arr prev" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 5-7 7 7 7"/></svg></button>
+        <div class="ac-track" id="acTrack">
+          <figure class="ac-card"><img src="img/pintura-1.jpeg" alt="Isabel Meléndez" loading="lazy" decoding="async"></figure>
+          <figure class="ac-card"><img src="img/pintura-2.jpeg" alt="Pintura hecha por Isabel" loading="lazy" decoding="async"></figure>
+        </div>
+        <button class="ac-arr next" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></button>
+        <div class="ac-dots" id="acDots"></div>
+      </div>
+
+    </div>
+  </div>
 </section>
 </main>
-<script src="script.js?v=15"></script>
+<script src="script.js?v=21"></script>
 </body>
 </html>

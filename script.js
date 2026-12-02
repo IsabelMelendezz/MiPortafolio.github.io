@@ -144,4 +144,111 @@ $$('.demo').forEach(d => {
     btn.replaceWith(f);
   });
 });
+
+
+/* ANIMACIONES PARA MI SECCION --- Acerca de mí */
+(() => {
+  const root = document.getElementById('about');
+  const photo = document.getElementById('acPhoto');
+  const cap = document.getElementById('acCap');
+  const box = document.getElementById('acText');
+  if (!root || !photo || !cap || !box) return;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;   
+
+  const SLIDES_START = 4200;    
+  const SLIDES_EVERY = 3800;     
+
+  let k = 0;
+  [...box.children].forEach(p => {
+    const words = p.textContent.trim().split(/\s+/);
+    p.textContent = '';
+    words.forEach((w, i) => {
+      if (i) p.append(' ');
+      const s = document.createElement('span');
+      s.className = 'w'; s.style.setProperty('--k', k++); s.textContent = w;
+      p.append(s);
+    });
+  });
+
+  let slides = [], cur = 0, timers = [];
+  const later = (ms, fn) => timers.push(setTimeout(fn, ms));
+  const stop = () => { timers.forEach(clearTimeout); timers = []; };
+
+  const setCap = txt => {
+    cap.classList.add('sw');
+    later(350, () => { cap.textContent = txt; cap.classList.remove('sw'); });
+  };
+  const noAnim = fn => { root.classList.add('snap'); fn(); void root.offsetWidth; root.classList.remove('snap'); };
+
+  const resetSlides = () => noAnim(() => { slides.forEach(s => s.classList.remove('on', 'out')); cur = 0; cap.textContent = slides[0] ? slides[0].dataset.cap : ''; });
+  const show = i => {
+    const next = slides[i], prev = slides[cur];
+    if (!next || next === prev) return;
+    noAnim(() => next.classList.remove('on', 'out'));
+    prev.classList.remove('on'); prev.classList.add('out');
+    next.classList.add('on');
+    later(1100, () => noAnim(() => prev.classList.remove('out')));
+    cur = i;
+    setCap(next.dataset.cap);
+  };
+
+  const play = () => {
+    stop();
+    root.classList.add('armed'); root.classList.remove('run');
+    resetSlides();                                                        
+    later(350, () => root.classList.add('run'));
+    later(700, () => { if (slides[0]) slides[0].classList.add('on'); }); 
+    if (slides.length > 1) {
+      const tick = () => { show((cur + 1) % slides.length); later(SLIDES_EVERY, tick); };
+      later(SLIDES_START, tick);
+    }
+  };
+  const settle = () => {
+    stop();
+    noAnim(() => { slides.forEach((s, i) => { s.classList.remove('out'); s.classList.toggle('on', i === 0); }); cur = 0; cap.textContent = slides[0] ? slides[0].dataset.cap : ''; });
+    root.classList.add('armed', 'run');
+  };
+
+  const loaded = im => new Promise(res => {
+    if (im.complete) return res(im.naturalWidth > 0);
+    im.addEventListener('load', () => res(true), { once: true });
+    im.addEventListener('error', () => res(false), { once: true });
+  });
+  (async () => {
+    const all = [...photo.querySelectorAll('.ac-slide')];
+    const ok = await Promise.all(all.map(s => loaded(s.querySelector('img'))));
+    all.forEach((s, i) => { if (!ok[i]) s.remove(); });
+    slides = all.filter((_, i) => ok[i]);
+    console.info(`Acerca de mí: ${slides.length} foto(s) cargada(s)` + (slides.length < 2 ? ' → revisa los nombres de las imágenes (img/pintura-1.jpeg, etc.)' : ''));
+    root.classList.add('armed');
+    new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? play() : settle()), { rootMargin: '-20% 0px -20% 0px', threshold: 0 }).observe(root);
+  })();
+})();
+
+// Acerca de mí (celular): slider de fotos con flechas y puntitos
+(() => {
+  const tr = $('#acTrack'), dots = $('#acDots'), prev = $('#acGal .prev'), next = $('#acGal .next');
+  if (!tr || !dots) return;
+  const cards = [...tr.children];
+  dots.innerHTML = cards.map((_, i) => `<button type="button" aria-label="Foto ${i + 1}"></button>`).join('');
+  const ds = [...dots.children];
+  const smooth = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+  const cur = () => {
+    if (tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 2) return cards.length - 1;
+    let best = 0;
+    cards.forEach((c, i) => { if (Math.abs(c.offsetLeft - tr.scrollLeft) < Math.abs(cards[best].offsetLeft - tr.scrollLeft)) best = i; });
+    return best;
+  };
+  const go = i => tr.scrollTo({ left: cards[i].offsetLeft, behavior: smooth });
+  const sync = () => {
+    const i = cur();
+    ds.forEach((d, k) => d.classList.toggle('on', k === i));
+    prev.disabled = i === 0; next.disabled = i === cards.length - 1;
+  };
+  let raf; tr.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(sync); }, { passive: true });
+  prev.addEventListener('click', () => go(Math.max(0, cur() - 1)));
+  next.addEventListener('click', () => go(Math.min(cards.length - 1, cur() + 1)));
+  ds.forEach((d, i) => d.addEventListener('click', () => go(i)));
+  sync();
+})();
 window.__ok = true; // avisa a la red de seguridad del HTML que el script cargó bien
